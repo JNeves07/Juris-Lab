@@ -247,7 +247,6 @@ def _registrar_funcoes(conexao: sqlite3.Connection) -> None:
     conexao.create_function("ts_match", 2, _ts_match)
     conexao.create_function("ts_rank_cd", 2, _ts_rank)
     conexao.create_function("ts_headline", 4, _ts_headline)
-    conexao.create_function("left", 2, lambda texto, n: str(texto or "")[: int(n or 0)])
     conexao.create_function("now", 0, _agora)
 
 
