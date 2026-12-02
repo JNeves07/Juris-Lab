@@ -66,7 +66,8 @@ def sql_headline(tem_texto: bool) -> str:
             "websearch_to_tsquery(%(cfg)s::regconfig, %(q)s), "
             f"'{HEADLINE_OPTIONS}')"
         )
-    return "left(coalesce(p.ementa,''), 400)"
+    # `substr` é portátil; `left` é palavra reservada em SQLite antigo (Vercel/Python 3.12).
+    return "substr(coalesce(p.ementa,''), 1, 400)"
 
 
 def definir_ordem(tem_texto: bool, ordem: str) -> tuple[str, str, str]:

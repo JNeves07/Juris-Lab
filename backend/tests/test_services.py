@@ -15,6 +15,8 @@ def test_consulta_sem_filtros():
     assert "ORDER BY rank DESC" not in sql
     assert "ORDER BY d.data_julgamento DESC NULLS LAST" in sql
     assert "LIMIT %(limit)s OFFSET %(offset)s" in sql
+    assert "substr(coalesce(p.ementa" in sql
+    assert "left(" not in sql
     assert params["cfg"] == "pt_unaccent"
     assert params["limit"] == 20
     assert params["offset"] == 0
