@@ -10,6 +10,8 @@
 
 **Seu laboratório pessoal de jurisprudência: busca em português, leitura rastreável e organização própria — funcionando logo após o clone, sem configurar banco.**
 
+**Aplicação pública:** <https://juris-lab-beryl.vercel.app> · **API:** `/api/docs`
+
 ---
 
 ## Visão geral
@@ -25,7 +27,7 @@ A aplicação roda em dois modos com a **mesma API**:
 - `sqlite` (padrão): zero configuração, com 92 tribunais e 5 decisões fictícias carregadas automaticamente. Ideal para desenvolvimento, demonstração, Vercel e uso pessoal.
 - `postgres`: PostgreSQL 16 + pgvector, com `COPY` em lotes, índices full-text e esquema preparado para embeddings. Ideal para acervos grandes.
 
-O front-end é HTML, CSS e JavaScript puro, servido pela própria API — sem build, sem framework e sem dependências de node.
+O front-end é HTML, CSS e JavaScript puro, servido pela própria API — sem build, sem framework e sem dependências de node. A página inicial é estática; o acervo, os filtros e as coleções são carregados via API pelo navegador, então rastreadores e validadores veem o conteúdo institucional, não as decisões indexadas.
 
 ## Funcionalidades
 
@@ -147,7 +149,7 @@ O `vercel.json` já aponta para `api/index.py`. Na Vercel:
 | `JLS_JWT_SECRET` | valor aleatório longo (32+ caracteres) |
 | `JLS_ADMIN_PASSWORD` | senha forte |
 
-Na Vercel o banco é em memória (`VERCEL=1`) e semeado a cada cold start: a instância serve para demonstração e leitura. Para persistência, use PostgreSQL externo com `JLS_MODE=postgres` e `DATABASE_URL`.
+Na Vercel o banco é em memória (`VERCEL=1`) e semeado a cada cold start: a instância serve para demonstração e leitura. Favoritos, tags, anotações e pastas podem ser perdidos quando a instância reiniciar; a interface mostra um aviso quando `/api/status` indica `persistente: false`. Para persistência, use PostgreSQL externo com `JLS_MODE=postgres` e `DATABASE_URL`.
 
 Como alternativa, `render.yaml` descreve o mesmo serviço no Render com `--app-dir backend`.
 
@@ -287,14 +289,22 @@ cd backend && python -m pytest -q
 make check
 ```
 
+## SEO e acessibilidade
+
+- `<head>` com `canonical`, `hreflang="pt-BR"`, Open Graph, Twitter Card e JSON-LD `WebApplication`.
+- `robots.txt` e `sitemap.xml` servidos pela própria API; `/api/` responde com `X-Robots-Tag: noindex`.
+- `/static/index.html` redireciona para `/` (308), evitando conteúdo duplicado.
+- Interface com link de pular conteúdo, foco visível, diálogo com foco preso, `aria-live` no resumo da busca e ações destrutivas com desfazer.
+- Aviso de demonstração em memória quando `persistente` é falso em `/api/status`.
+
 ## Integração contínua
 
 `.github/workflows/ci.yml` executa em push/PR para `main`:
 
 - `quality`: matriz Python 3.12/3.13 com Ruff e pytest;
-- `artefatos`: `node --check` do front-end, validação de JSON/YAML, `docker compose config -q` e build da imagem.
+- `artefatos`: `node --check` do front-end, verificação de metadados e arquivos de indexação, validação de JSON/YAML, `docker compose config -q` e build da imagem.
 
-O Dependabot abre PRs semanais para pip, GitHub Actions e Dockerfile.
+O Dependabot abre PRs semanais para pip (raiz e `backend`), GitHub Actions e Dockerfile.
 
 ## Estrutura
 
@@ -326,9 +336,10 @@ Juris-Lab/
 │   └── tests/
 ├── frontend/
 │   ├── index.html
+│   ├── robots.txt / sitemap.xml
 │   ├── css/styles.css
 │   ├── js/app.js
-│   └── assets/
+│   └── assets/               # favicon, manifest e og-image.png
 ├── data/                        # SQLite gerado localmente (ignorado no git)
 ├── dados/exemplo.jsonl          # decisões fictícias
 ├── dados/coletores.exemplo.json # contrato de um coletor local

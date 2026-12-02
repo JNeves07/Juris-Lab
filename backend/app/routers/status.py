@@ -69,4 +69,5 @@ async def status():
         "decisoes": total,
         "documentacao": "/api/docs",
         "segredos_padrao": config.settings.secrets_padrao,
+        "persistente": config.settings.persistente,
     }

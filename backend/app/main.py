@@ -13,7 +13,7 @@ from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -154,6 +154,8 @@ def aplicar_cabecalhos(request: Request, resposta, identificador: str | None = N
     resposta.headers["Cache-Control"] = (
         "no-store" if request.url.path.startswith("/api/") else "public, max-age=300"
     )
+    if request.url.path.startswith("/api/"):
+        resposta.headers["X-Robots-Tag"] = "noindex"
     resposta.headers["Content-Security-Policy"] = (
         "default-src 'self'; style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data:; script-src 'self'; connect-src 'self'"
@@ -242,13 +244,25 @@ def criar_app() -> FastAPI:
 
     frontend = config.settings.frontend_dir
 
-    @aplicacao.get("/", include_in_schema=False)
+    @aplicacao.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
     def index():
         return FileResponse(frontend / "index.html")
 
-    @aplicacao.get("/favicon.svg", include_in_schema=False)
+    @aplicacao.api_route("/favicon.svg", methods=["GET", "HEAD"], include_in_schema=False)
     def favicon():
         return FileResponse(frontend / "assets" / "favicon.svg")
+
+    @aplicacao.api_route("/robots.txt", methods=["GET", "HEAD"], include_in_schema=False)
+    def robots():
+        return FileResponse(frontend / "robots.txt", media_type="text/plain")
+
+    @aplicacao.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
+    def sitemap():
+        return FileResponse(frontend / "sitemap.xml", media_type="application/xml")
+
+    @aplicacao.get("/static/index.html", include_in_schema=False)
+    def index_duplicado():
+        return RedirectResponse(url="/", status_code=308)
 
     if frontend.exists():
         aplicacao.mount("/static", StaticFiles(directory=frontend), name="static")

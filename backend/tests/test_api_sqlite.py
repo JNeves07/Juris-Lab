@@ -31,9 +31,14 @@ def test_health_status_documentacao_e_interface(cliente):
     assert status["modo"] == "sqlite"
     assert status["decisoes"] == 5
     assert status["documentacao"] == "/api/docs"
+    assert status["persistente"] is True
     assert cliente.get("/api/docs").status_code == 200
     assert cliente.get("/").status_code == 200
+    assert cliente.head("/").status_code == 200
     assert cliente.get("/static/js/app.js").status_code == 200
+    assert cliente.get("/robots.txt").status_code == 200
+    assert cliente.get("/sitemap.xml").status_code == 200
+    assert cliente.get("/static/index.html", follow_redirects=False).status_code == 308
 
 
 def test_busca_e_leitura_reais(cliente):
@@ -58,6 +63,7 @@ def test_cabecalhos_de_seguranca(cliente):
     assert resposta.headers["x-frame-options"] == "DENY"
     assert resposta.headers["referrer-policy"] == "no-referrer"
     assert resposta.headers["cache-control"] == "no-store"
+    assert resposta.headers["x-robots-tag"] == "noindex"
     assert "default-src" in resposta.headers["content-security-policy"]
 
 

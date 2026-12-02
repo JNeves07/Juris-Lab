@@ -102,6 +102,11 @@ class Settings:
         """Segredos padrão só são aceitos com autorização explícita (demo/testes)."""
         return not self.secrets_padrao or self.permitir_segredos_padrao
 
+    @property
+    def persistente(self) -> bool:
+        """Indica se os dados sobrevivem ao processo (arquivo SQLite ou PostgreSQL)."""
+        return self.modo == "postgres" or str(self.db_path) != ":memory:"
+
     @classmethod
     def from_env(cls) -> Settings:
         """Cria as configurações lendo o ambiente no momento da chamada."""

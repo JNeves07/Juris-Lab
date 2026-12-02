@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /static/index.html
+
+Sitemap: https://juris-lab-beryl.vercel.app/sitemap.xml
