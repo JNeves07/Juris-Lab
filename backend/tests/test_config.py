@@ -23,9 +23,11 @@ def test_banco_em_memoria_na_vercel(monkeypatch):
     monkeypatch.delenv("JLS_DB_PATH", raising=False)
     monkeypatch.setenv("VERCEL", "1")
     assert config.Settings.from_env().db_path == ":memory:"
+    assert config.Settings.from_env().persistente is False
 
     monkeypatch.setenv("JLS_DB_PATH", "personalizado.sqlite3")
     assert config.Settings.from_env().db_path == Path("personalizado.sqlite3")
+    assert config.Settings.from_env().persistente is True
 
 
 def test_limites_e_export_max(monkeypatch):

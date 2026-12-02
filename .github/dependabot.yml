@@ -12,6 +12,16 @@ updates:
     commit-message:
       prefix: "deps"
 
+  # Dependencias do runtime @vercel/python (raiz).
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+
   # Acoes usadas nos workflows do GitHub Actions.
   - package-ecosystem: github-actions
     directory: /

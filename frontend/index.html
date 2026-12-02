@@ -4,8 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0c">
-  <meta name="description" content="JurisLab — busca, leitura e organização de jurisprudência.">
+  <meta name="description" content="JurisLab — busca, leitura e organização de jurisprudência em português, com filtros por tribunal, vigência e relator.">
+  <meta name="robots" content="index, follow">
   <title>JurisLab · Jurisprudência</title>
+
+  <link rel="canonical" href="https://juris-lab-beryl.vercel.app/">
+  <link rel="alternate" hreflang="pt-BR" href="https://juris-lab-beryl.vercel.app/">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JurisLab">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="JurisLab · Busca e organização de jurisprudência">
+  <meta property="og:description" content="Busca, leitura e organização de jurisprudência em português, com filtros por tribunal, vigência e relator.">
+  <meta property="og:url" content="https://juris-lab-beryl.vercel.app/">
+  <meta property="og:image" content="https://juris-lab-beryl.vercel.app/static/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JurisLab · Busca e organização de jurisprudência">
+  <meta name="twitter:description" content="Busca, leitura e organização de jurisprudência em português, com filtros por tribunal, vigência e relator.">
+  <meta name="twitter:image" content="https://juris-lab-beryl.vercel.app/static/assets/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JurisLab","url":"https://juris-lab-beryl.vercel.app/","inLanguage":"pt-BR","description":"Busca, leitura e organização de jurisprudência em português, com filtros por tribunal, vigência e relator.","applicationCategory":"LegalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
 
   <link rel="icon" type="image/svg+xml" href="/static/assets/favicon.svg">
   <link rel="manifest" href="/static/assets/manifest.webmanifest">
@@ -64,7 +83,7 @@
           <div class="campo">
             <label for="fTribunal">Tribunal</label>
             <select id="fTribunal" multiple aria-describedby="tribunalAjuda"></select>
-            <p class="ajuda" id="tribunalAjuda">Segure Ctrl ou ⌘ para selecionar vários.</p>
+            <p class="ajuda" id="tribunalAjuda">Use Ctrl/Cmd ou Shift para selecionar vários tribunais.</p>
           </div>
           <div class="campo">
             <label for="fTipo">Tipo de decisão</label>
@@ -183,7 +202,8 @@
           Busque por trechos, teses e votos. Filtre por tribunal, vigência e relator —
           e organize tudo em pastas, tags e anotações.
         </p>
-        <div class="stats" id="estatisticas" aria-busy="true" aria-label="Estatísticas da base">
+        <p class="aviso-demo" id="avisoDemo" role="status" hidden></p>
+        <div class="stats" id="estatisticas" role="group" aria-busy="true" aria-label="Estatísticas da base">
           <article class="stat"><span class="skeleton sk-num"></span><span class="skeleton sk-linha"></span></article>
           <article class="stat"><span class="skeleton sk-num"></span><span class="skeleton sk-linha"></span></article>
           <article class="stat"><span class="skeleton sk-num"></span><span class="skeleton sk-linha"></span></article>
@@ -209,7 +229,7 @@
           </div>
         </div>
 
-        <div class="chips-ativos" id="chipsAtivos" aria-label="Filtros ativos"></div>
+        <div class="chips-ativos" id="chipsAtivos" role="group" aria-label="Filtros ativos"></div>
 
         <div class="lista-resultados" id="resultados" aria-busy="true"></div>
         <nav class="pager" id="pager" aria-label="Paginação dos resultados"></nav>

@@ -66,6 +66,17 @@ jobs:
       - name: Sintaxe do front-end
         run: node --check frontend/js/app.js
 
+      - name: Metadados e arquivos de indexação
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("frontend/index.html").read_text(encoding="utf-8")
+          for trecho in ('rel="canonical"', "og:image", "application/ld+json", 'hreflang="pt-BR"'):
+              assert trecho in html, trecho
+          assert Path("frontend/robots.txt").is_file()
+          assert Path("frontend/sitemap.xml").is_file()
+          PY
+
       - name: Validar JSON e YAML
         run: |
           python -c "import json, pathlib; json.loads(pathlib.Path('vercel.json').read_text())"

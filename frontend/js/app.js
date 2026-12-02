@@ -271,7 +271,7 @@ function toast(mensagem, tipo = "info", desfazer = null) {
   }
   ($(tipo === "erro" ? "#alertas" : "#toasts") || $("#toasts")).append(el);
   $(".toast-fechar", el).addEventListener("click", remover);
-  setTimeout(remover, desfazer ? 8000 : 4500);
+  setTimeout(remover, desfazer ? 14000 : 4500);
 }
 
 /* ---------- Parâmetros da busca ----------------------------------------- */
@@ -369,6 +369,7 @@ async function buscar(resetPagina = true) {
     return;
   }
 
+  $("#resumo").textContent = "Buscando decisões…";
   lista.setAttribute("aria-busy", "true");
   lista.innerHTML = skeletonCards();
 
@@ -446,7 +447,7 @@ async function carregarEstatisticas() {
           ${tribunais.slice(0, 4).map((t) => `
             <div class="barra" title="${esc(t.sigla)}: ${fmtNum(t.n)} decisões">
               <em>${esc(t.sigla)}</em>
-              <span style="width:${Math.round((Number(t.n) || 0) / maximo * 100)}%"></span>
+              <span style="--largura:${Math.round((Number(t.n) || 0) / maximo * 100)}%"></span>
             </div>`).join("")}
         </div>
       </article>
@@ -466,9 +467,14 @@ async function carregarEstatisticas() {
 
 /* ---------- Coluna lateral ---------------------------------------------- */
 async function carregarLaterais() {
-  const [tribunais, pastas, tags, buscas] = await Promise.all([
+  const [tribunaisR, pastasR, tagsR, buscasR] = await Promise.allSettled([
     api("/api/tribunais"), api("/api/pastas"), api("/api/tags"), api("/api/buscas-salvas"),
   ]);
+  const valor = (r, fallback) => r.status === "fulfilled" ? r.value : fallback;
+  const tribunais = valor(tribunaisR, []);
+  const pastas = valor(pastasR, pastasCache);
+  const tags = valor(tagsR, []);
+  const buscas = valor(buscasR, buscasCache);
   pastasCache = pastas;
   buscasCache = buscas;
 
@@ -758,7 +764,7 @@ function desenharPainel() {
         <div class="painel-acoes-direita">
           <button class="btn btn-outline" type="button" data-action="copiar-numero">Copiar nº do processo</button>
           <button class="btn btn-outline" type="button" data-action="fav-painel"
-                  aria-pressed="${Boolean(d.favorito)}">${d.favorito ? "★ Favorito" : "☆ Favoritar"}</button>
+                  aria-pressed="${Boolean(d.favorito)}" aria-label="${d.favorito ? "Remover dos favoritos" : "Adicionar aos favoritos"}">${d.favorito ? "★ Favorito" : "☆ Favoritar"}</button>
         </div>
       </div>
       <h2 class="painel-titulo" id="painelTitulo">${esc(d.tribunal)} · ${esc(numeroCurto(d))}</h2>
@@ -1162,10 +1168,12 @@ $("#painelIn").addEventListener("change", (e) => {
 });
 
 $("#painelIn").addEventListener("keydown", (e) => {
-  if (e.target.matches('[role="tab"]') && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+  if (e.target.matches('[role="tab"]') && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
     const abas = $$('[role="tab"]', $("#painelIn"));
     const atualIdx = abas.indexOf(e.target);
-    const prox = (atualIdx + (e.key === "ArrowRight" ? 1 : -1) + abas.length) % abas.length;
+    const prox = e.key === "Home" ? 0
+      : e.key === "End" ? abas.length - 1
+        : (atualIdx + (e.key === "ArrowRight" ? 1 : -1) + abas.length) % abas.length;
     trocarAba(abas[prox].dataset.aba);
     return;
   }
@@ -1241,8 +1249,21 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Inicialização ----------------------------------------------- */
+async function avisarModoDemo() {
+  const aviso = $("#avisoDemo");
+  if (!aviso) return;
+  try {
+    const s = await api("/api/status");
+    if (s.persistente === false) {
+      aviso.textContent = "Demonstração em memória: favoritos, tags e anotações podem ser perdidos quando a instância reiniciar.";
+      aviso.hidden = false;
+    }
+  } catch { /* status opcional: não bloqueia a interface */ }
+}
+
 aplicarEstado(paramsParaEstado(new URLSearchParams(location.search)));
 carregarEstatisticas();
+avisarModoDemo();
 carregarLaterais()
   .catch((e) => toast(mensagemErro(e), "erro"))
   .finally(() => buscar(false));

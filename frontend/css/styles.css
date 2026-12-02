@@ -245,6 +245,9 @@ option { background: var(--surface); color: var(--texto); }
 }
 .hero h1 em { color: var(--accent-texto); font-style: italic; }
 .hero-descricao { max-width: 66ch; margin-bottom: 26px; color: var(--texto-suave); font-size: 15px; }
+.aviso-demo { display: inline-block; margin: 0 0 22px; padding: 8px 12px; border: 1px solid var(--linha-forte); border-radius: 6px; background: var(--surface-2); color: var(--texto-mudo); font-size: 12px; }
+.aviso-demo[hidden] { display: none; }
+body.buscando .aviso-demo { display: none; }
 
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .stat {
@@ -258,7 +261,7 @@ option { background: var(--surface); color: var(--texto); }
 .stat-erro { grid-column: 1 / -1; color: var(--texto-mudo); font-size: 13px; font-style: italic; }
 .barras { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
 .barra { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--texto-mudo); }
-.barra > span { height: 4px; border-radius: 3px; background: linear-gradient(90deg, var(--accent-forte), var(--accent)); }
+.barra > span { width: var(--largura, 0); height: 4px; border-radius: 3px; background: linear-gradient(90deg, var(--accent-forte), var(--accent)); }
 .barra em { font-style: normal; min-width: 38px; overflow: hidden; text-overflow: ellipsis; }
 
 /* Busca ativa: o hero recua e deixa os resultados em destaque */
