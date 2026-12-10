@@ -278,7 +278,7 @@ type dados\exemplo.jsonl | python -m importador.importar --coletor jsonl --orige
 
 ## Testes e qualidade
 
-A suíte é totalmente offline (sem rede e sem PostgreSQL): 123 testes cobrem serviços, importador e coletores, validações, configuração, limites, API com dublês, SQLite real, JWT/admin e entry point da Vercel.
+A suíte é totalmente offline (sem rede e sem PostgreSQL): 125 testes cobrem serviços, importador e coletores, validações, configuração, limites, API com dublês, SQLite real, JWT/admin, entry point da Vercel e guia rápido do front-end.
 
 ```bash
 # A partir da raiz
@@ -295,6 +295,7 @@ make check
 - `robots.txt` e `sitemap.xml` servidos pela própria API; `/api/` responde com `X-Robots-Tag: noindex`.
 - `/static/index.html` redireciona para `/` (308), evitando conteúdo duplicado.
 - Interface com link de pular conteúdo, foco visível, diálogo com foco preso, `aria-live` no resumo da busca e ações destrutivas com desfazer.
+- Guia rápido na primeira visita, com três passos e buscas de exemplo. O link "Como funciona o JurisLab" reabre o guia, e a dispensa fica salva em `localStorage` (`jurislab.v1.guia`).
 - Aviso de demonstração em memória quando `persistente` é falso em `/api/status`.
 
 ## Integração contínua

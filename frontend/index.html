@@ -208,6 +208,43 @@
           <article class="stat"><span class="skeleton sk-num"></span><span class="skeleton sk-linha"></span></article>
           <article class="stat"><span class="skeleton sk-num"></span><span class="skeleton sk-linha"></span></article>
         </div>
+        <p class="hero-ajuda">
+          <button class="btn-link" type="button" data-action="abrir-guia">Como funciona o JurisLab</button>
+          <span aria-hidden="true">·</span>
+          <span><kbd>/</kbd> foca a busca</span>
+        </p>
+      </section>
+
+      <section class="guia" id="guia" aria-labelledby="guiaTitulo" hidden>
+        <div class="guia-cabecalho">
+          <div>
+            <p class="eyebrow">Guia rápido</p>
+            <h2 id="guiaTitulo" tabindex="-1">Da dúvida à decisão em três passos</h2>
+          </div>
+          <button class="btn-icone" type="button" data-action="fechar-guia"
+                  aria-label="Fechar o guia rápido" title="Fechar">×</button>
+        </div>
+        <ol class="guia-passos">
+          <li>
+            <b>Descreva o caso</b>
+            <span>Use as palavras que você usaria com um colega. Aspas buscam a frase exata, OU soma alternativas e o sinal de menos exclui um termo.</span>
+          </li>
+          <li>
+            <b>Refine com filtros</b>
+            <span>Tribunal, vigência, relator e datas ficam na barra lateral. No celular, toque em Filtros.</span>
+          </li>
+          <li>
+            <b>Guarde e compartilhe</b>
+            <span>Favorite, organize em pastas, escreva notas e exporte a seleção em CSV ou JSON.</span>
+          </li>
+        </ol>
+        <div class="guia-exemplos">
+          <span class="guia-exemplos-rotulo">Comece por um exemplo:</span>
+          <button class="chip-exemplo" type="button" data-action="exemplo" data-q="dano moral">Dano moral</button>
+          <button class="chip-exemplo" type="button" data-action="exemplo" data-q="plano de saúde">Plano de saúde</button>
+          <button class="chip-exemplo" type="button" data-action="exemplo" data-q="prisão preventiva">Prisão preventiva</button>
+        </div>
+        <p class="guia-nota">A demonstração usa decisões fictícias para mostrar o fluxo completo. Nenhum dado real de processo é exibido.</p>
       </section>
 
       <section class="resultados-secao" aria-labelledby="resultadosTitulo">

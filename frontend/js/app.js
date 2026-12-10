@@ -1136,6 +1136,9 @@ document.addEventListener("click", (evento) => {
     case "exportar-csv": exportar("csv"); break;
     case "exportar-json": exportar("json"); break;
     case "tentar": marcarBuscaAtiva(); buscar(); break;
+    case "abrir-guia": abrirGuia({ foco: true }); break;
+    case "fechar-guia": fecharGuia(); break;
+    case "exemplo": aplicarExemplo(alvo.dataset.q || ""); break;
     case "escopo-fav": alternarFavoritos(); break;
     case "escopo-pasta": filtrarPasta(Number(alvo.dataset.id)); break;
     case "escopo-tag": filtrarTag(alvo.dataset.tag); break;
@@ -1248,6 +1251,40 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+/* ---------- Guia rápido -------------------------------------------------- */
+const GUIA_CHAVE = "jurislab.v1.guia";
+
+function guiaDispensado() {
+  try { return localStorage.getItem(GUIA_CHAVE) === "1"; } catch { return false; }
+}
+
+function abrirGuia({ foco = false } = {}) {
+  const guia = $("#guia");
+  if (!guia) return;
+  guia.hidden = false;
+  if (foco) {
+    guia.scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#guiaTitulo")?.focus({ preventScroll: true });
+  }
+}
+
+function fecharGuia({ devolverFoco = true } = {}) {
+  const guia = $("#guia");
+  if (!guia) return;
+  guia.hidden = true;
+  try { localStorage.setItem(GUIA_CHAVE, "1"); } catch { /* navegação privada */ }
+  if (devolverFoco) $('[data-action="abrir-guia"]')?.focus();
+}
+
+function aplicarExemplo(termo) {
+  const campo = $("#q");
+  if (!campo) return;
+  campo.value = termo || "";
+  fecharGuia({ devolverFoco: false });
+  marcarBuscaAtiva();
+  buscar();
+}
+
 /* ---------- Inicialização ----------------------------------------------- */
 async function avisarModoDemo() {
   const aviso = $("#avisoDemo");
@@ -1262,6 +1299,7 @@ async function avisarModoDemo() {
 }
 
 aplicarEstado(paramsParaEstado(new URLSearchParams(location.search)));
+if (!guiaDispensado() && !estado.q) abrirGuia();
 carregarEstatisticas();
 avisarModoDemo();
 carregarLaterais()

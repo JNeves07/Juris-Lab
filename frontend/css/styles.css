@@ -264,10 +264,55 @@ body.buscando .aviso-demo { display: none; }
 .barra > span { width: var(--largura, 0); height: 4px; border-radius: 3px; background: linear-gradient(90deg, var(--accent-forte), var(--accent)); }
 .barra em { font-style: normal; min-width: 38px; overflow: hidden; text-overflow: ellipsis; }
 
+/* Guia rápido de primeiros passos */
+.hero-ajuda {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 18px 0 0; color: var(--texto-mudo); font-size: 12px;
+}
+.hero-ajuda kbd {
+  padding: 1px 6px; border: 1px solid var(--linha-forte); border-radius: 5px;
+  background: var(--surface-2); color: var(--texto-suave); font: 11px var(--sans);
+}
+.guia {
+  margin: 0 0 26px; padding: 22px 24px 20px;
+  border: 1px solid var(--linha); border-left: 2px solid var(--accent);
+  border-radius: var(--raio);
+  background: linear-gradient(180deg, var(--surface), rgba(10, 10, 12, .5));
+}
+.guia[hidden] { display: none; }
+.guia-cabecalho { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.guia-cabecalho .eyebrow { margin-bottom: 4px; }
+.guia-cabecalho h2 { margin: 0; font: 600 20px/1.2 var(--serif); letter-spacing: -.01em; }
+.guia-passos {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  margin: 0 0 16px; padding: 0; list-style: none; counter-reset: passo;
+}
+.guia-passos li {
+  position: relative; padding: 14px 14px 14px 44px;
+  border: 1px solid var(--linha); border-radius: 9px; background: rgba(10, 10, 12, .45);
+}
+.guia-passos li::before {
+  counter-increment: passo; content: counter(passo);
+  position: absolute; left: 14px; top: 14px; width: 22px; height: 22px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent-suave); color: var(--accent-texto); font: 600 11px var(--sans);
+}
+.guia-passos b { display: block; margin-bottom: 4px; font-size: 14px; }
+.guia-passos span { color: var(--texto-mudo); font-size: 12.5px; line-height: 1.5; }
+.guia-exemplos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.guia-exemplos-rotulo { color: var(--texto-suave); font-size: 12px; }
+.chip-exemplo {
+  padding: 6px 11px; border: 1px solid rgba(225, 29, 42, .35); border-radius: 20px;
+  background: var(--accent-suave); color: #ffb7bc; font: 12px var(--sans); cursor: pointer;
+}
+.chip-exemplo:hover { border-color: var(--accent); color: #ffd7da; }
+.guia-nota { margin: 12px 0 0; color: var(--texto-mudo); font-size: 11.5px; }
+
 /* Busca ativa: o hero recua e deixa os resultados em destaque */
 body.buscando .hero { padding: 20px 26px; }
 body.buscando .hero h1 { font-size: 24px; }
-body.buscando .hero-descricao, body.buscando .stats { display: none; }
+body.buscando .hero-descricao, body.buscando .stats,
+body.buscando .hero-ajuda, body.buscando .guia { display: none; }
 
 /* --------------------------------------------------------------------------
    Resultados
@@ -479,6 +524,8 @@ body.buscando .hero-descricao, body.buscando .stats { display: none; }
   .sidebar.aberto { transform: none; visibility: visible; }
   .btn-fechar-filtros { display: inline-flex; }
   .hero { padding: 26px 24px; }
+  .guia-passos { grid-template-columns: 1fr; }
+  .guia { padding: 18px; }
 }
 
 @media (max-width: 640px) {
