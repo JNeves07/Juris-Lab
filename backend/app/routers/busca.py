@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import JSONResponse, Response
 
 from app import config, db, services
+from app.security import exigir_admin
 
 router = APIRouter()
 
@@ -87,8 +88,24 @@ def busca(
     ordem: str = Query("relevancia", pattern="^(relevancia|data_desc|data_asc)$"),
     pagina: int = Query(1, ge=1),
     por_pagina: int = Query(20, ge=1, le=100),
+    usuario: dict = Depends(exigir_admin),
 ):
     """Busca paginada com filtros, mantendo o formato original da resposta."""
+    usuario_id = int(usuario.get("sub", "0"))
+    plano = usuario.get("plano", "gratuito")
+
+    # Controle de quota gratuita
+    if plano == "gratuito":
+        ja_fez = db.q(
+            "SELECT COUNT(*) AS n FROM buscas_salvas WHERE usuario_id = %s",
+            (usuario_id,),
+            one=True,
+        ) or {"n": 0}
+        if int(ja_fez["n"]) >= config.settings.plano_gratuito_limite_buscas:
+            raise HTTPException(
+                status_code=403,
+                detail="Limite de buscas gratuitas atingido. Assine um plano.",
+            )
     filtros = _filtros(
         q_=q_, tribunal=tribunal, ramo=ramo, tipo=tipo, relator=relator,
         data_ini=data_ini, data_fim=data_fim, status=status, pasta_id=pasta_id,

@@ -65,7 +65,7 @@ def _caminho_banco() -> Path | str:
 
 @dataclass(frozen=True)
 class Settings:
-    """Valores usados pela API, pelo banco e pelas validações."""
+    """Valores usados pela API, pelo banco, pagamentos e validações."""
 
     modo: str
     database_url: str
@@ -90,6 +90,10 @@ class Settings:
     request_id: bool
     permitir_segredos_padrao: bool
     log_level: str
+    stripe_secret_key: str
+    stripe_webhook_secret: str
+    plano_gratuito_limite_buscas: int
+    plano_gratuito_limite_decisoes_salvas: int
     versao: str = VERSAO
 
     @property
@@ -134,6 +138,10 @@ class Settings:
             request_id=_booleano("JLS_REQUEST_ID"),
             permitir_segredos_padrao=_booleano("JLS_ALLOW_DEFAULT_SECRETS"),
             log_level=os.getenv("LOG_LEVEL", "info").strip().lower() or "info",
+            stripe_secret_key=os.getenv("STRIPE_SECRET_KEY", ""),
+            stripe_webhook_secret=os.getenv("STRIPE_WEBHOOK_SECRET", ""),
+            plano_gratuito_limite_buscas=_inteiro("JLS_FREE_BUSCAS", 5),
+            plano_gratuito_limite_decisoes_salvas=_inteiro("JLS_FREE_DECISOES", 10),
         )
 
 

@@ -3,4 +3,6 @@ uvicorn[standard]==0.55.*
 psycopg[binary,pool]==3.3.*
 pydantic==2.*
 PyJWT>=2.8
+passlib[bcrypt]>=1.7
+stripe>=8.0
 mangum>=0.17

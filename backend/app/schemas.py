@@ -87,6 +87,58 @@ class TokenIn(BaseModel):
     password: str = Field(min_length=1, max_length=200)
 
 
+# --- Autenticação de usuários (Sprint 1: paywall) ---
+
+class CadastroIn(BaseModel):
+    """Cadastro de novo usuário."""
+
+    email: str = Field(min_length=1, max_length=254)
+    senha: str = Field(min_length=6, max_length=128)
+    nome: str = Field(min_length=1, max_length=200)
+
+
+class LoginIn(BaseModel):
+    """Login de usuário."""
+
+    email: str = Field(min_length=1, max_length=254)
+    senha: str = Field(min_length=1, max_length=128)
+
+
+class TokenOut(BaseModel):
+    """Token de acesso retornado após login/cadastro."""
+
+    access_token: str
+    token_type: str = "bearer"
+    usuario_id: int
+    email: str
+    plano: str
+
+
+class MeOut(BaseModel):
+    """Perfil do usuário autenticado com quotas restantes."""
+
+    id: int
+    email: str
+    nome: str
+    plano: str
+    buscas_restantes: int
+    decisoes_salvas: int
+
+
+# --- Pagamento (Stripe) ---
+
+class CheckoutIn(BaseModel):
+    """Solicitação de checkout no Stripe."""
+
+    plano: str = Field(min_length=1, max_length=50)
+
+
+class CheckoutOut(BaseModel):
+    """URL de checkout do Stripe."""
+
+    url: str
+
+
 class ImportarIn(BaseModel):
     """Lote de decisões enviado pela API administrativa."""
 
