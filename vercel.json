@@ -1,31 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "builds": [
-    {
-      "src": "api/index.py",
-      "use": "@vercel/python"
-    }
+    { "src": "backend/api/index.py", "use": "@vercel/python" }
   ],
   "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/api/index.py"
-    }
+    { "src": "/api/(.*)", "dest": "/backend/api/index.py" },
+    { "src": "/(.*)", "dest": "/frontend/index.html" }
   ],
-  "headers": [
-    {
-      "source": "/api/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
-      ]
-    },
-    {
-      "source": "/static/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=300" }
-      ]
-    }
-  ]
+  "env": {
+    "DATABASE_URL": "${DATABASE_URL}",
+    "JLS_JWT_SECRET": "${JLS_JWT_SECRET}",
+    "JLS_ADMIN_PASSWORD": "${JLS_ADMIN_PASSWORD}"
+  }
 }
