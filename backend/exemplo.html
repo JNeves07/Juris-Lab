@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JurisLab — Busca e Organização de Jurisprudência</title>
+  <link rel="stylesheet" href="assets/css/juris-design.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">
+        <div class="brand__mark">JL</div>
+        <div class="brand__text">
+          <div class="brand__name">JurisLab</div>
+          <div class="brand__sub">JURISPRUDÊNCIA</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#">Busca</a>
+        <a href="#">Decisões</a>
+        <a href="#">Minhas pastas</a>
+        <a href="#">Alertas</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Buscar">🔍</button>
+        <a class="conta-btn" href="/conta/">Entrar</a>
+        <button class="icon-btn nav-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">Busca e organização de jurisprudência</p>
+        <h1 class="h1">Toda a jurisprudência,<br /><em style="font-style:italic;color:var(--wine)">em um só lugar.</em></h1>
+        <p class="hero__lead">
+          Busca, leitura e organização pessoal de decisões judiciais. Busca full-text com pgvector,
+          alertas de nova decisão e grafo de precedentes. Funciona com SQLite local ou PostgreSQL/pgvector.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--lg" href="/busca/">Começar a buscar</a>
+          <a class="btn btn--lg btn--ghost" href="/cadastro/">Criar conta grátis</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat"><strong>Milhões</strong><span>de decisões indexadas</span></div>
+          <div class="hero__stat"><strong>pgvector</strong><span>busca semântica HNSW</span></div>
+          <div class="hero__stat"><strong>5</strong><span>tribunais principais</span></div>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="hero__orbit"></div><div class="hero__glow"></div>
+        <div class="hero__cover hero__cover--left"><img src="https://placehold.co/400x600/0A0002/B20727?text=STF" alt=""></div>
+        <div class="hero__cover hero__cover--main"><img src="https://placehold.co/800x1200/0A0002/B20727?text=JurisLab" alt=""></div>
+        <div class="hero__cover hero__cover--right"><img src="https://placehold.co/400x566/0A0002/B20727?text=STJ" alt=""></div>
+        <div class="hero__cover hero__cover--bottom"><img src="https://placehold.co/158x212/0A0002/B20727?text=TJCE" alt=""></div>
+        <div class="hero__seal"><div><span>✦</span>JURISLAB<br />JURISPRUDÊNCIA</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__group"><span>Busca full-text pgvector</span><i>◆</i><span>Busca semântica HNSW</span><i>◆</i><span>Alertas de nova decisão</span><i>◆</i><span>Grafo de precedentes</span><i>◆</i><span>Pastas e tags pessoais</span><i>◆</i><span>SQLite local ou PostgreSQL</span><i>◆</i><span>Rate-limit por IP</span><i>◆</i></div>
+      <div class="marquee__group"><span>Busca full-text pgvector</span><i>◆</i><span>Busca semântica HNSW</span><i>◆</i><span>Alertas de nova decisão</span><i>◆</i><span>Grafo de precedentes</span><i>◆</i><span>Pastas e tags pessoais</span><i>◆</i><span>SQLite local ou PostgreSQL</span><i>◆</i><span>Rate-limit por IP</span><i>◆</i></div>
+    </div>
+  </div>
+
+  <!-- Feature: Busca semântica -->
+  <section class="section feature">
+    <div class="container feature__grid">
+      <div class="feature__media"><img src="https://placehold.co/380x500/0A0002/B20727?text=Busca+Semantica" alt="" width="380" height="500"></div>
+      <div class="feature__body">
+        <p class="eyebrow">Busca híbrida</p>
+        <h2 class="h2">Busque por conceito,<br /><em style="font-style:italic;color:var(--wine)">não só por palavra.</em></h2>
+        <p class="lead">
+          Combina busca full-text (tsvector com pesos A/B/C) e busca semântica (pgvector com índice HNSW),
+          fundidos por fusão RRF. Encontre "responsabilidade civil médica" mesmo buscando "erro médico".
+        </p>
+        <div class="feature__meta">
+          <div><dt>Full-text</dt><dd>tsvector com pesos A/B/C</dd></div>
+          <div><dt>Semântica</dt><dd>pgvector + índice HNSW</dd></div>
+          <div><dt>Fusão</dt><dd>Reciprocal Rank Fusion (RRF)</dd></div>
+        </div>
+        <div class="feature__buy">
+          <div class="price-line"><small>Plano gratuito</small><strong>5 buscas/mês</strong></div>
+          <a class="btn" href="/busca/">Testar a busca</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decision cards -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="eyebrow">Três camadas de decisão</p>
+          <h2 class="h2">Busca, organização,<br /><em style="font-style:italic;color:var(--wine)">alerta.</em></h2>
+          <p>Da busca ao alerta de nova decisão, com rastreamento total e grafo de precedentes.</p>
+        </div>
+        <a class="link-arrow" href="/recursos/">Ver todos os recursos</a>
+      </div>
+      <div class="decision-grid">
+        <article class="decision-card">
+          <div class="decision-card__number">1</div>
+          <div class="decision-card__title">Busca híbrida</div>
+          <div class="decision-card__desc">
+            Full-text + busca semântica com pgvector. Encontre decisões por conceito, não só por palavra exata.
+          </div>
+        </article>
+        <article class="decision-card">
+          <div class="decision-card__number">2</div>
+          <div class="decision-card__title">Pastas e tags</div>
+          <div class="decision-card__desc">
+            Organize decisões em pastas hierárquicas, tags e favoritos. Histórico de alterações incluído.
+          </div>
+        </article>
+        <article class="decision-card">
+          <div class="decision-card__number">3</div>
+          <div class="decision-card__title">Alertas de jurisprudência</div>
+          <div class="decision-card__desc">
+            Receba aviso quando uma nova decisão for publicada sobre sua consulta salva.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section section--tight">
+    <div class="container newsletter">
+      <div class="newsletter__grid">
+        <div><p class="eyebrow">Fique por dentro</p><h2>Novidades, alertas e lançamentos.</h2><p>Receba avisos sobre novos tribunais indexados, alertas de jurisprudência e recursos da plataforma.</p></div>
+        <form class="newsletter__form" data-newsletter action="#"><div class="field"><label for="news-email">Seu e-mail</label><input id="news-email" name="email" type="email" placeholder="seu@escritorio.com.br" required autocomplete="email"></div><button class="btn" type="submit">Assinar atualizações</button></form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand"><div class="footer-wordmark">JURISLAB</div><p>Busca, leitura e organização pessoal de decisões judiciais. Funciona com SQLite local ou PostgreSQL/pgvector.</p></div>
+      <div class="footer-col"><h3>Produto</h3><a href="#">Busca</a><a href="#">Decisões</a><a href="#">Pastas e tags</a><a href="#">Alertas</a></div>
+      <div class="footer-col"><h3>Recursos</h3><a href="#">Busca semântica</a><a href="#">Grafo de precedentes</a><a href="#">Histórico de alterações</a><a href="#">Coletas de tribunais</a></div>
+      <div class="footer-col"><h3>Legal</h3><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">LGPD</a><a href="#">Contato</a></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-bottom__links"><a href="#">© 2026 JurisLab</a><a href="#">Política de privacidade</a><a href="#">Termos de uso</a></div></div>
+  </footer>
+
+  <script>
+    const countEl = document.querySelector('.cart-count');
+    if (countEl) { countEl.textContent = '0'; countEl.classList.add('is-visible'); }
+    document.querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = btn.dataset.id;
+        countEl.textContent = (parseInt(countEl.textContent) || 0) + 1;
+        countEl.classList.add('is-visible');
+        btn.textContent = 'Adicionado';
+        btn.style.background = 'var(--ok)';
+        btn.style.color = '#fff';
+        setTimeout(() => { btn.textContent = 'Adicionar'; btn.style.background = ''; btn.style.color = ''; }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
