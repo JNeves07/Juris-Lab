@@ -5,9 +5,8 @@
     { "src": "backend/api/index.py", "use": "@vercel/python" }
   ],
   "routes": [
-    { "src": "/assets/(.*)", "dest": "frontend/assets/$1" },
-    { "src": "/assets/(.*)", "dest": "frontend/$1" },
     { "src": "/api/(.*)", "dest": "/backend/api/index.py" },
+    { "src": "/assets/(.*)", "dest": "/frontend/assets/$1" },
     { "src": "/(.*)", "dest": "frontend/index.html" }
   ]
 }
