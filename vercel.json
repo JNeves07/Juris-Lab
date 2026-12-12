@@ -4,12 +4,6 @@
     { "src": "backend/api/index.py", "use": "@vercel/python" }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/backend/api/index.py" },
-    { "src": "/(.*)", "dest": "/frontend/index.html" }
-  ],
-  "env": {
-    "DATABASE_URL": "${DATABASE_URL}",
-    "JLS_JWT_SECRET": "${JLS_JWT_SECRET}",
-    "JLS_ADMIN_PASSWORD": "${JLS_ADMIN_PASSWORD}"
-  }
+    { "src": "/(.*)", "dest": "/backend/api/index.py" }
+  ]
 }
