@@ -4,4 +4,4 @@ uvicorn[standard]>=0.55.0
 psycopg[binary,pool]>=3.2
 pydantic>=2.14.4
 PyJWT>=2.8
-mangum>=0.17
+mangum>=0.22.0
