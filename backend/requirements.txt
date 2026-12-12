@@ -1,8 +1,10 @@
-fastapi==0.165.*
-uvicorn[standard]==0.55.*
-psycopg[binary,pool]==3.3.*
-pydantic==2.*
+# Instalado pelo runtime @vercel/python na raiz do projeto.
+fastapi>=0.115
+uvicorn[standard]>=0.55.0
+psycopg[binary,pool]>=3.2
+pydantic>=2.14.4
 PyJWT>=2.8
+mangum>=0.17
+httpx>=0.27
 passlib[bcrypt]>=1.7
 stripe>=8.0
-mangum>=0.17

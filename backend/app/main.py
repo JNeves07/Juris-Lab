@@ -19,7 +19,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import config, db
 from app.config import Settings
-from app.routers import admin, auth, busca, decisoes, organizacao, pastas, paywall, status
+from app.routers import admin, alertas, auth, busca, decisoes, embeddings, organizacao, pastas, paywall, status
 
 log = logging.getLogger(__name__)
 _hits: dict[str, deque[float]] = defaultdict(deque)
@@ -243,6 +243,8 @@ def criar_app() -> FastAPI:
     aplicacao.include_router(auth.router)
     aplicacao.include_router(pastas.router)
     aplicacao.include_router(paywall.router)
+    aplicacao.include_router(embeddings.router)
+    aplicacao.include_router(alertas.router)
     aplicacao.include_router(admin.router)
 
     frontend = config.settings.frontend_dir
