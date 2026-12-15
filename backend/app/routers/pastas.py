@@ -1,7 +1,7 @@
 """Pastas pessoais e organização de decisões."""
 from __future__ import annotations
 
-from fastapi import Depends, APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from app import db
 from app.schemas import Nome

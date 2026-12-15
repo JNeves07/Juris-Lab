@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import stripe
-from fastapi import Depends, APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app import db
 from app.config import settings
@@ -58,8 +58,8 @@ async def webhook(request: Request):
     sig = request.headers.get("stripe-signature", "")
     try:
         evento = stripe.Webhook.construct_event(payload, sig, settings.stripe_webhook_secret)
-    except stripe.error.SignatureVerificationError:
-        raise HTTPException(status_code=400, detail="Assinatura inválida.")
+    except stripe.error.SignatureVerificationError as exc:
+        raise HTTPException(status_code=400, detail="Assinatura inválida.") from exc
 
     if evento["type"] == "checkout.session.completed":
         sessao = evento["data"]["object"]
