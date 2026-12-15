@@ -1,6 +1,9 @@
 """Autenticação JWT para os endpoints administrativos."""
 from __future__ import annotations
 
+import hashlib
+import hmac
+import os
 import re
 from datetime import UTC, datetime, timedelta
 
@@ -92,3 +95,51 @@ def exigir_admin(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return validar_token(credenciais.credentials)
+
+
+# Alias usado pelos roteadores de alertas e embeddings. Mantém o mesmo contrato:
+# devolve o payload do JWT (com ``sub``) para identificar o usuário autenticado.
+obter_usuario_atual = exigir_admin
+
+
+def usuario_opcional(
+    credenciais: HTTPAuthorizationCredentials | None = Depends(portador),
+) -> dict | None:
+    """Autenticação opcional: mantém a busca pública (demo) e aplica quota
+    somente quando um token válido é enviado pelo cliente."""
+    if not credenciais:
+        return None
+    return validar_token(credenciais.credentials)
+
+
+# --- Hash de senha (Sprint 1) ---------------------------------------------
+# PBKDF2-HMAC-SHA256 nativo do Python: sem dependências extras e resistente a
+# força bruta. Formato guardado: pbkdf2_sha256$<iteracoes>$<salt>$<hash>.
+_SALT_BYTES = 16
+_ITERACOES = 210_000
+
+
+def hash_senha(senha: str) -> str:
+    """Gera um hash salgado de senha no formato ``pbkdf2_sha256$...``."""
+    if not isinstance(senha, str):
+        raise ValueError("Senha inválida.")
+    salt = os.urandom(_SALT_BYTES)
+    digest = hashlib.pbkdf2_hmac("sha256", senha.encode("utf-8"), salt, _ITERACOES)
+    return f"pbkdf2_sha256${_ITERACOES}${salt.hex()}${digest.hex()}"
+
+
+def verificar_senha(senha: str, armazenado: str) -> bool:
+    """Confere uma senha contra o hash salgado, em tempo constante."""
+    if not isinstance(senha, str) or not isinstance(armazenado, str):
+        return False
+    try:
+        algoritmo, iteracoes_texto, salt_hex, digest_hex = armazenado.split("$", 3)
+        if algoritmo != "pbkdf2_sha256":
+            return False
+        iteracoes = int(iteracoes_texto)
+        salt = bytes.fromhex(salt_hex)
+        esperado = bytes.fromhex(digest_hex)
+    except (ValueError, TypeError):
+        return False
+    calculado = hashlib.pbkdf2_hmac("sha256", senha.encode("utf-8"), salt, iteracoes)
+    return hmac.compare_digest(calculado, esperado)

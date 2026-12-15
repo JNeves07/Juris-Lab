@@ -7,11 +7,11 @@ import re
 from datetime import date
 from typing import Any, Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import JSONResponse, Response
 
 from app import config, db, services
-from app.security import exigir_admin
+from app.security import usuario_opcional
 
 router = APIRouter()
 
@@ -88,14 +88,12 @@ def busca(
     ordem: str = Query("relevancia", pattern="^(relevancia|data_desc|data_asc)$"),
     pagina: int = Query(1, ge=1),
     por_pagina: int = Query(20, ge=1, le=100),
-    usuario: dict = Depends(exigir_admin),
+    usuario: dict | None = Depends(usuario_opcional),
 ):
-    """Busca paginada com filtros, mantendo o formato original da resposta."""
-    usuario_id = int(usuario.get("sub", "0"))
-    plano = usuario.get("plano", "gratuito")
-
-    # Controle de quota gratuita
-    if plano == "gratuito":
+    """Busca paginada com filtros, mantendo o formato original da resposta.
+    Pública por padrão (demo); quando há token, aplica a quota do plano."""
+    if usuario and usuario.get("plano", "gratuito") == "gratuito":
+        usuario_id = int(usuario.get("sub", "0"))
         ja_fez = db.q(
             "SELECT COUNT(*) AS n FROM buscas_salvas WHERE usuario_id = %s",
             (usuario_id,),

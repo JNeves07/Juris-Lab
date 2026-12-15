@@ -52,12 +52,18 @@ async def status():
     if not await _banco_disponivel():
         return _indisponivel()
     try:
-        linha = await _consulta(
-            "SELECT reltuples::bigint AS n FROM pg_class WHERE relname='decisoes'"
-        ) or {}
-        total = linha.get("n")
-        # reltuples = -1 sinaliza estatística desatualizada no PostgreSQL.
-        if total is None or total < 0:
+        # Em SQLite não existem pg_class/reltuples. Para manter o healthcheck
+        # leve em PostgreSQL e correto em SQLite, sonda o backend antes de
+        # escolher a consulta de contagem.
+        if db.modo_ativo() == "postgres":
+            linha = await _consulta(
+                "SELECT reltuples::bigint AS n FROM pg_class WHERE relname='decisoes'"
+            ) or {}
+            total = linha.get("n")
+            # reltuples = -1 sinaliza estatística desatualizada no PostgreSQL.
+            if total is None or total < 0:
+                total = (await _consulta("SELECT count(*) AS n FROM decisoes") or {}).get("n", 0)
+        else:
             total = (await _consulta("SELECT count(*) AS n FROM decisoes") or {}).get("n", 0)
     except Exception as exc:
         log.warning("Falha ao ler estatísticas do banco: %s", exc)

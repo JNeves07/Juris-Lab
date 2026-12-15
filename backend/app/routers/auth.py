@@ -31,7 +31,7 @@ def cadastro(body: CadastroIn):
         write=True,
     )
     return TokenOut(
-        access_token=criar_token(nova["id"], body.email),
+        access_token=criar_token(str(nova["id"])),
         usuario_id=nova["id"],
         email=nova["email"],
         plano=nova["plano"],
@@ -49,7 +49,7 @@ def login(body: LoginIn):
     if not usuario or not verificar_senha(body.senha, usuario["senha_hash"]):
         raise HTTPException(status_code=401, detail="Credenciais inválidas.")
     return TokenOut(
-        access_token=criar_token(usuario["id"], usuario["email"]),
+        access_token=criar_token(str(usuario["id"])),
         usuario_id=usuario["id"],
         email=usuario["email"],
         plano=usuario["plano"],
