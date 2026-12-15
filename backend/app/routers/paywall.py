@@ -1,7 +1,10 @@
-"""Pagamentos com Stripe: checkout e webhook de assinatura."""
+"""Pagamentos com Stripe: checkout e webhook de assinatura.
+
+O Stripe é opcional: se a biblioteca não estiver instalada (por exemplo em
+uma demo serverless), as rotas respondem 501 em vez de derrubar a aplicação.
+"""
 from __future__ import annotations
 
-import stripe
 from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app import db
@@ -11,14 +14,23 @@ from app.security import exigir_admin
 
 router = APIRouter()
 
-if settings.stripe_secret_key:
-    stripe.api_key = settings.stripe_secret_key
+
+def _stripe():
+    """Carrega o Stripe sob demanda; devolve None se não estiver disponível."""
+    try:
+        import stripe
+    except ImportError:
+        return None
+    if settings.stripe_secret_key:
+        stripe.api_key = settings.stripe_secret_key
+    return stripe
 
 
 @router.post("/api/paywall/checkout", response_model=CheckoutOut)
 def checkout(body: CheckoutIn, _: dict = Depends(exigir_admin)):
     """Cria uma sessão de checkout no Stripe para o plano escolhido."""
-    if not settings.stripe_secret_key:
+    stripe = _stripe()
+    if stripe is None or not settings.stripe_secret_key:
         raise HTTPException(status_code=501, detail="Stripe não configurado.")
 
     usuario_id = int(_.get("sub", "0"))
@@ -51,7 +63,8 @@ def checkout(body: CheckoutIn, _: dict = Depends(exigir_admin)):
 @router.post("/api/paywall/webhook")
 async def webhook(request: Request):
     """Recebe eventos do Stripe e atualiza a assinatura do usuário."""
-    if not settings.stripe_webhook_secret:
+    stripe = _stripe()
+    if stripe is None or not settings.stripe_webhook_secret:
         raise HTTPException(status_code=501, detail="Webhook não configurado.")
 
     payload = await request.body()

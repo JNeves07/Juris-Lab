@@ -30,3 +30,5 @@ frontend/node_modules/
 # Cobertura de testes
 coverage.xml
 .coverage
+.vercel
+.env*
