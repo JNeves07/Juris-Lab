@@ -566,7 +566,7 @@ header::after,.topbar::after,.top::after,.site-header::after,.topo::after{conten
 @keyframes dm-slide{to{background-position:-200% 0}}
 .result,.stat{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
 @media (hover:hover){
-.result,.stat:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(var(--dmrgb),.5),0 8px 24px -12px rgba(0,0,0,.35);border-color:rgba(var(--dmrgb),.5)}
+.result:hover,.stat:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(var(--dmrgb),.5),0 8px 24px -12px rgba(0,0,0,.35);border-color:rgba(var(--dmrgb),.5)}
 }
 .btn,.btn-primary,.btn-main,.cta,.botao,button[type="submit"],form button,input[type="submit"]{position:relative;overflow:hidden}
 .btn::after,.btn-primary::after,.btn-main::after,.cta::after,.botao::after,button[type="submit"]::after,form button::after,input[type="submit"]::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);transform:translateX(-130%);transition:transform .65s ease;pointer-events:none}
